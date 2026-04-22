@@ -1,0 +1,132 @@
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 460px);
+  gap: 24px;
+  padding: 36px;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 18% 52%, color-mix(in srgb, var(--primary-strong) 16%, transparent 84%), transparent 36%),
+    radial-gradient(ellipse at 86% 38%, color-mix(in srgb, var(--accent-warm) 8%, transparent 92%), transparent 30%);
+}
+
+.auth-theme-switch {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent 18%);
+  color: var(--text);
+  cursor: pointer;
+  backdrop-filter: blur(14px);
+  transition: transform var(--transition-fast), border-color var(--transition-base), box-shadow var(--transition-base);
+}
+
+.auth-theme-switch:hover {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-page::before,
+.auth-page::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.auth-page::before {
+  inset: 0;
+  background:
+    linear-gradient(112deg, transparent 0 42%, rgba(255, 255, 255, 0.03) 48%, rgba(127, 183, 255, 0.22) 52%, rgba(242, 182, 109, 0.08) 56%, transparent 67%),
+    radial-gradient(circle at 16% 18%, rgba(255, 255, 255, 0.72) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 62% 28%, rgba(255, 255, 255, 0.46) 0 1px, transparent 1.5px),
+    linear-gradient(var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+  background-size: auto, 360px 220px, 520px 300px, 86px 86px, 86px 86px;
+  opacity: 0.7;
+  animation: auth-grid 18s linear infinite;
+}
+
+.auth-page::after {
+  left: -10vw;
+  right: -10vw;
+  bottom: -18vh;
+  height: 38vh;
+  background:
+    linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg-deep) 42%, transparent 58%)),
+    radial-gradient(ellipse at center, rgba(180, 209, 255, 0.22), transparent 62%);
+}
+
+.auth-page__hero {
+  padding: 40px;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+}
+
+.auth-page__hero h1 {
+  margin: 18px 0 16px;
+  max-width: min(920px, 100%);
+  font-family: var(--font-sans);
+  font-size: clamp(44px, 6vw, 88px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-strong);
+  text-shadow: 0 8px 28px color-mix(in srgb, var(--bg-deep) 36%, transparent 64%);
+}
+
+.auth-page__hero p,
+.auth-page__hero li {
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: 16px;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  padding: 34px 30px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-panel-strong) 92%, white 8%), var(--bg-panel)),
+    linear-gradient(90deg, color-mix(in srgb, var(--primary) 10%, transparent 90%), transparent 38%);
+}
+
+.auth-card h2 {
+  margin: 0 0 20px;
+}
+
+.auth-card__submit {
+  width: 100%;
+  margin-top: 12px;
+}
+
+@media (max-width: 960px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .auth-page__hero {
+    padding: 12px 8px;
+  }
+}
+
+@keyframes auth-grid {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 0 0, 90px 54px, -120px 80px, 86px 86px, 86px 86px;
+  }
+}
